@@ -1,0 +1,37 @@
+<idea-plugin>
+    <id>dev.codex.debug-variable-snapshot</id>
+    <name>Debug Variable Snapshot</name>
+    <vendor email="example@example.com">Codex</vendor>
+
+    <description><![CDATA[
+        Saves debugger variables to one local JSON file per debug session.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService serviceImplementation="dev.codex.debugsnapshot.settings.DebugSnapshotSettings"/>
+        <projectService serviceImplementation="dev.codex.debugsnapshot.DebugSnapshotService"/>
+        <postStartupActivity implementation="dev.codex.debugsnapshot.DebugSnapshotStartupActivity"/>
+        <projectConfigurable parentId="tools"
+                             instance="dev.codex.debugsnapshot.settings.DebugSnapshotConfigurable"
+                             id="dev.codex.debugsnapshot.settings"
+                             displayName="Debug Variable Snapshot"/>
+        <notificationGroup id="Debug Variable Snapshot" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="dev.codex.debugsnapshot.SaveVariables"
+                class="dev.codex.debugsnapshot.actions.SaveVariablesAction"
+                text="Save Debug Variables"
+                description="Save current debugger variables to the current session JSON file">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action id="dev.codex.debugsnapshot.ToggleAutoCapture"
+                class="dev.codex.debugsnapshot.actions.ToggleAutoCaptureAction"
+                text="Auto Save Debug Variables"
+                description="Automatically save debugger variables whenever execution pauses">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
